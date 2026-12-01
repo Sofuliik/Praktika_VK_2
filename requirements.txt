@@ -1,0 +1,7 @@
+huggingface-hub==0.31.4
+numpy==2.2.6
+onnxruntime==1.22.0
+pypdf==5.6.0
+python-docx==1.1.2
+snowballstemmer==2.2.0
+tokenizers==0.21.1
