@@ -5,35 +5,35 @@
 
 ## Запуск
 
-# Подготовка
+### Подготовка
 - mkdir -p evidence
 - docker compose config --quiet        
 
-# Подняла Qdrant
+### Подняла Qdrant
 - docker compose up -d
 - docker ps | tee evidence/01-docker-ps.txt
 Также открыла и посмотрела http://localhost:6333/dashboard 
 
-# Собрала образ
+### Собрала образ
 - docker compose build rag
 
-# Индексация 
+### Индексация 
 - docker compose run --rm -T rag index | tee evidence/02-index.txt
 - docker compose run --rm -T rag index | tee -a evidence/02-index.txt
 
-# Состояние коллекции
+### Состояние коллекции
 - docker compose run --rm -T rag info | tee evidence/03-collection.txt
 
-# Поиск 
+### Поиск 
 - docker compose run --rm -T rag search "Сколько дней длится отпуск?" | tee evidence/05-search.txt
 - docker compose run --rm -T rag search --mode words "ПР-2024-17" | tee -a evidence/05-search.txt
 - docker compose run --rm -T rag search --mode semantic "ПР-2024-17" | tee -a evidence/05-search.txt
 - docker compose run --rm -T rag search --doc "Регламент отпусков" "заявление" | tee -a evidence/05-search.txt
 
-# Оценка
+### Оценка
 - docker compose run --rm -T rag evaluate | tee evidence/04-metrics.txt
 
-# Версионирование 
+### Версионирование 
 
 Открыла data/docs/vacation.md и поменяла «28 календарных дней» на «30 календарных дней». Далее выполнила:
 - docker compose run --rm -T rag index | tee evidence/07-new-version.txt
